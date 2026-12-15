@@ -188,6 +188,13 @@
 
         <div class="row g-4">
             @forelse($jadwals as $item)
+                @php
+                    $imgUrl = $item->gambar
+                        ? (\Illuminate\Support\Str::startsWith($item->gambar, ['jadwal-kereta/', '/jadwal-kereta/'])
+                            ? asset(ltrim($item->gambar, '/'))
+                            : asset('jadwal-kereta/' . ltrim($item->gambar, '/')))
+                        : '';
+                @endphp
                 <div class="col-md-6">
                     <div class="card h-100 shadow-sm schedule-card"
                          role="button"
@@ -202,9 +209,9 @@
                          data-harga-format="Rp {{ number_format((int) ($item->harga ?? 0), 0, ',', '.') }}"
                          data-berangkat="{{ $item->waktu_keberangkatan->format('H:i') }} WIB"
                          data-tiba="{{ $item->waktu_kedatangan->format('H:i') }} WIB"
-                         data-gambar="{{ $item->gambar ? asset('storage/' . $item->gambar) : '' }}">
-                        @if($item->gambar)
-                            <img src="{{ asset('storage/' . $item->gambar) }}" class="card-img-top" alt="{{ $item->nama_kereta }}" style="height: 190px; object-fit: cover;">
+                         data-gambar="{{ $imgUrl }}">
+                        @if($imgUrl)
+                            <img src="{{ $imgUrl }}" class="card-img-top" alt="{{ $item->nama_kereta }}" style="height: 190px; object-fit: cover;">
                         @else
                             <div class="d-flex align-items-center justify-content-center placeholder-biru">
                                 <span class="fs-5 fw-bold">🚆 {{ $item->nama_kereta }}</span>
