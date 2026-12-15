@@ -202,9 +202,9 @@
                          data-harga-format="Rp {{ number_format((int) ($item->harga ?? 0), 0, ',', '.') }}"
                          data-berangkat="{{ $item->waktu_keberangkatan->format('H:i') }} WIB"
                          data-tiba="{{ $item->waktu_kedatangan->format('H:i') }} WIB"
-                         data-gambar="{{ $item->gambar ? asset('storage/' . $item->gambar) : '' }}">
+                         data-gambar="{{ $item->gambar ? asset('jadwal-kereta/' . $item->gambar) : '' }}">
                         @if($item->gambar)
-                            <img src="{{ asset('storage/' . $item->gambar) }}" class="card-img-top" alt="{{ $item->nama_kereta }}" style="height: 190px; object-fit: cover;">
+                            <img src="{{ asset('jadwal-kereta/' . $item->gambar) }}" class="card-img-top" alt="{{ $item->nama_kereta }}" style="height: 190px; object-fit: cover;">
                         @else
                             <div class="d-flex align-items-center justify-content-center placeholder-biru">
                                 <span class="fs-5 fw-bold">🚆 {{ $item->nama_kereta }}</span>
